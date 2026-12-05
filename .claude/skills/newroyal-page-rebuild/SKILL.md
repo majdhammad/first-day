@@ -48,5 +48,12 @@ Breakdance still renders hidden sections (conditions and the disable switch both
 ## 6. Report
 Short: what changed, what was checked, what is left for the owner (snippets to delete manually, open questions). Plain language, no internal jargon.
 
+## Photos: geotag and business details before upload (owner's request)
+- Before uploading a photo of the business, write the Google Business Profile pin into it: GPS 25.1316994 N, 55.2445526 E (WGS-84), plus Artist/Copyright "New Royal Advertising LLC", a description, keywords, and XMP/IPTC contact info (27 Street, Al Qouz Ind.second, Al Quoz, Dubai, AE; +971 56 422 0364; info@newroyal.ae; https://newroyal.ae/).
+- For WebP, add EXIF and XMP chunks at the RIFF level (set the VP8X EXIF and XMP flags) so the picture is not re-compressed; read it back with Pillow and check the pixels are identical.
+- Upload with wp_upload_media (size + sha256 → one-time link → curl -T → upload_id). Then download the public URL and confirm the GPS survived; purge the file URL if Cloudflare still has an older copy.
+- WordPress resized copies drop the metadata, so pages that should carry the tagged file use the original (wp_get_attachment_image_src(id, 'full') in a plain img tag, no srcset).
+- Contact page workshop photo: media 27971 (geotagged interior). Workshop front from the Google profile: media 27966 (in the library, not used).
+
 ## Live pieces (2026-12-05)
 Snippets: #99 blog, #101 work, #107 About (page 846), #108 calendar (template 19842), #109 show pages (template 18994), #110 /blog empty main query, #112 contact (page 848). #92 schema + exhibition glue, #98 show-page photo viewer (reads `.nres-evphoto`). Inactive temporary snippet #111 can be deleted.
